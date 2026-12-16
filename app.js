@@ -75,6 +75,8 @@ if(!motionQuery.matches){
       hero.style.setProperty('--hero-rotate-y',(hx*10).toFixed(2)+'deg');
       hero.style.setProperty('--orbit-shift-x',(-hx*8).toFixed(2)+'px');
       hero.style.setProperty('--orbit-shift-y',(-hy*6).toFixed(2)+'px');
+      hero.style.setProperty('--orbit-inverse-x',(hx*8).toFixed(2)+'px');hero.style.setProperty('--orbit-inverse-y',(hy*6).toFixed(2)+'px');
+      hero.style.setProperty('--highlight-opacity',(.38+(1-Math.abs(hx))*.45).toFixed(3));
       hero.style.setProperty('--orbit-rotate-a',(-28+hx*5).toFixed(2)+'deg');
       hero.style.setProperty('--orbit-rotate-b',(40-hx*6).toFixed(2)+'deg');
       hero.style.setProperty('--dna-dash-offset',(470-(Math.min(1,Math.max(0,(window.scrollY||0)/Math.max(1,document.documentElement.scrollHeight-innerHeight)))*260)).toFixed(1)+'px');
@@ -113,7 +115,7 @@ if(!motionQuery.matches){
   updateScroll();
   if(hero){
     hero.addEventListener('pointerleave',()=>{
-      hero.style.setProperty('--hero-x','0');hero.style.setProperty('--hero-y','0');hero.style.setProperty('--hero-shift-x','0px');hero.style.setProperty('--hero-shift-y','0px');hero.style.setProperty('--hero-rotate-x','0deg');hero.style.setProperty('--hero-rotate-y','0deg');
+      hero.style.setProperty('--hero-x','0');hero.style.setProperty('--hero-y','0');hero.style.setProperty('--hero-shift-x','0px');hero.style.setProperty('--hero-shift-y','0px');hero.style.setProperty('--orbit-inverse-x','0px');hero.style.setProperty('--orbit-inverse-y','0px');hero.style.setProperty('--hero-rotate-x','0deg');hero.style.setProperty('--hero-rotate-y','0deg');
     });
   }
   // Recalculate light positions after content changes and viewport resizing.
