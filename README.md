@@ -20,9 +20,9 @@ A lightweight multi-page learning workspace for university students. The project
 
 ## Cloud Library
 
-The Cloud Library adds Supabase Authentication and Postgres metadata with row-level security for private course, folder, and file records. Files are stored privately in Cloudflare R2 and accessed through short-lived, authenticated server-generated upload and download URLs. The library supports course creation, folders, multi-file uploads (up to 100 MB per file), search, previews, downloads, and deletion.
+The Cloud Library uses Supabase Authentication, Postgres metadata, and a private Supabase Storage bucket (`study-library`). Row-level security restricts courses, folders, file metadata, and stored objects to their owner. Files are uploaded directly through the authenticated Supabase client and downloaded or previewed using short-lived signed URLs. The library supports course creation, folders, multi-file uploads (up to 50 MB per file on the Supabase Free plan), search, previews, downloads, and deletion.
 
-Configure these Vercel environment variables before enabling file uploads: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET_NAME`. R2 credentials must remain server-side. Configure the R2 bucket CORS policy to allow `PUT` from the production and preview site origins with the `Content-Type` header.
+The existing `SUPABASE_URL` and `SUPABASE_ANON_KEY` Vercel environment variables are sufficient. No R2 account, credentials, bucket, or CORS configuration is required. The `study-library` bucket is private; object paths begin with the authenticated user's UUID and Storage RLS enforces ownership.
 
 The existing dashboard notes, flashcards, planner, and study progress remain in browser-local storage. The Cloud Library is a separate cross-device account-based file library.
 
