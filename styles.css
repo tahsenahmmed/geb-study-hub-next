@@ -223,3 +223,37 @@ img{max-width:100%;height:auto}
   .dna-visual,.dna-backbone path,.dna-pairs{animation:none!important}
   .dna-backbone path{stroke-dashoffset:0}
 }
+
+
+/* Stronger, consistent desktop interaction feedback */
+@media (min-width:851px) and (hover:hover){
+  .tool-card,.stat-card,.course-card,.note-item,.flashcard,.quiz-box,.timer-box,.task-box,.rating,.option,.calendar-day,.nav-menu a,.icon-btn,.btn,.primary-btn,.secondary-btn{
+    transition:transform .24s cubic-bezier(.2,.75,.25,1),border-color .24s ease,background-color .24s ease,color .24s ease,box-shadow .24s ease,filter .24s ease;
+  }
+  .tool-card:hover,.course-card:hover,.note-item:hover,.flashcard:hover,.rating:hover,.option:hover:not(:disabled),.calendar-day:hover{
+    transform:translateY(-4px);border-color:#d0d0d0;
+    background-color:#191919;
+    box-shadow:0 14px 34px #000c,0 0 0 1px #ffffff20,0 0 24px #ffffff20;
+  }
+  .stat-card:hover,.panel:hover,.editor:hover,.quiz-box:hover,.timer-box:hover,.task-box:hover{
+    border-color:#777;box-shadow:0 14px 36px #000b,0 0 26px #ffffff14;
+  }
+  .nav a:hover,.nav-dropdown:hover>.nav-menu,.nav-menu a:hover{
+    box-shadow:0 0 0 1px #ffffff22,0 0 22px #ffffff18;
+  }
+  .btn-primary:hover,.primary-btn:hover{box-shadow:0 0 0 1px #fff,0 0 28px #ffffff45;filter:brightness(1.12)}
+  .btn-ghost:hover,.secondary-btn:hover,.icon-btn:hover{border-color:#c5c5c5;box-shadow:0 0 22px #ffffff25}
+  :where(a,button,input,textarea,[tabindex]):focus-visible{outline:2px solid #f5f5f5;outline-offset:3px;box-shadow:0 0 0 5px #ffffff18}
+  .hero-visual .bio-definition{border-color:#555;background:linear-gradient(145deg,#202020f2,#080808f2);color:#ddd;box-shadow:0 5px 18px #000b,0 0 0 1px #ffffff0b;letter-spacing:.14em}
+  .hero-visual .bio-definition:hover,.hero-visual .bio-definition:focus-visible{border-color:#eee;background:#242424;color:#fff;transform:translateY(-4px) scale(1.035);box-shadow:0 12px 30px #000e,0 0 0 1px #ffffff55,0 0 28px #ffffff35}
+  .hero-visual .bio-definition:after{z-index:80;width:230px;max-width:min(280px,calc(100vw - 48px));padding:13px 15px;border-color:#888;background:linear-gradient(145deg,#242424,#101010);font:11px/1.65 var(--sans);box-shadow:0 16px 42px #000e,0 0 22px #ffffff20}
+  .hero-visual .bio-definition:after{left:0}
+  .bio-homeostasis:after{left:auto!important;right:0}
+  .bio-genome:after{left:0;bottom:calc(100% + 11px)}
+}
+.has-definition:focus-visible{outline:2px solid #eee;outline-offset:3px}
+.has-definition:after{z-index:70;border-color:#777;background:linear-gradient(145deg,#222,#101010);font-size:11px;line-height:1.6;box-shadow:0 14px 34px #000d,0 0 18px #ffffff16}
+.nav-dropdown .nav-menu{border-color:#555;box-shadow:0 16px 38px #000e,0 0 22px #ffffff18}
+.nav-dropdown .nav-menu a:hover,.nav-dropdown .nav-menu a:focus-visible{background:#292929;color:#fff;box-shadow:inset 0 0 0 1px #888,0 0 20px #ffffff25}
+button:disabled{cursor:not-allowed;opacity:.42;transform:none!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.tool-card,.stat-card,.course-card,.note-item,.flashcard,.quiz-box,.timer-box,.task-box,.rating,.option,.calendar-day,.nav-menu a,.icon-btn,.btn,.primary-btn,.secondary-btn{transition:none!important}}
