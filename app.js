@@ -83,13 +83,6 @@ if(!motionQuery.matches){
       hero.style.setProperty('--rung-scale',(1-Math.abs(hx)*.22).toFixed(3));
       hero.style.setProperty('--rung-opacity',(.62+(1-Math.abs(hy))*.35).toFixed(3));
     }
-    interactive.forEach(el=>{
-      const r=el.getBoundingClientRect();
-      const px=Math.max(0,Math.min(1,(x-r.left)/r.width));
-      const py=Math.max(0,Math.min(1,(y-r.top)/r.height));
-      el.style.setProperty('--spot-x',(px*100).toFixed(1)+'%');
-      el.style.setProperty('--spot-y',(py*100).toFixed(1)+'%');
-    });
   };
   if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
     window.addEventListener('pointermove',e=>{
@@ -99,20 +92,15 @@ if(!motionQuery.matches){
     interactive.forEach(el=>{
       el.addEventListener('pointerenter',()=>el.classList.add('motion-hover'),{passive:true});
       el.addEventListener('pointerleave',()=>el.classList.remove('motion-hover'),{passive:true});
+      el.addEventListener('pointermove',e=>{
+        const r=el.getBoundingClientRect();
+        const px=Math.max(0,Math.min(1,(e.clientX-r.left)/Math.max(1,r.width)));
+        const py=Math.max(0,Math.min(1,(e.clientY-r.top)/Math.max(1,r.height)));
+        el.style.setProperty('--spot-x',(px*100).toFixed(1)+'%');
+        el.style.setProperty('--spot-y',(py*100).toFixed(1)+'%');
+      },{passive:true});
     });
   }
-  let scrollFrame=0;
-  const updateScroll=()=>{
-    scrollFrame=0;
-    const y=window.scrollY||0;
-    root.style.setProperty('--scroll-progress',Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(3));
-    if(hero&&y<innerHeight){
-      const amount=Math.min(1,y/innerHeight);
-      hero.style.setProperty('--scroll-shift',(amount*22).toFixed(1)+'px');
-    }
-  };
-  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll)},{passive:true});
-  updateScroll();
   if(hero){
     hero.addEventListener('pointerleave',()=>{
       hero.style.setProperty('--hero-x','0');hero.style.setProperty('--hero-y','0');hero.style.setProperty('--hero-shift-x','0px');hero.style.setProperty('--hero-shift-y','0px');hero.style.setProperty('--orbit-inverse-x','0px');hero.style.setProperty('--orbit-inverse-y','0px');hero.style.setProperty('--hero-rotate-x','0deg');hero.style.setProperty('--hero-rotate-y','0deg');
