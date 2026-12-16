@@ -47,4 +47,64 @@ qa('.stat-card,.course-card,.panel,.tool-card,.quiz-box,.timer-box,.task-box,.fl
 const applyLazyImages=root=>{(root||document).querySelectorAll?.('img:not([loading])').forEach(img=>{img.loading='lazy';img.decoding='async'})};
 applyLazyImages();
 if(typeof MutationObserver!=='undefined'){new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1){if(node.matches?.('img')&&!node.hasAttribute('loading')){node.loading='lazy';node.decoding='async'}applyLazyImages(node)}}))).observe(document.body,{childList:true,subtree:true})}
+/* Context-aware motion: pointer parallax, live light fields and scroll response */
+const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(!motionQuery.matches){
+  const root=document.documentElement;
+  let pointerFrame=0,lastX=0,lastY=0;
+  const hero=q('.hero-visual');
+  const dna=q('.dna-visual');
+  const orbitA=q('.orbit-one'),orbitB=q('.orbit-two');
+  const core=q('.visual-core');
+  const interactive=qa('.tool-card,.stat-card,.course-card,.note-item,.flashcard,.quiz-box,.timer-box,.task-box,.panel');
+  const updatePointer=()=>{
+    pointerFrame=0;
+    const x=lastX,y=lastY;
+    root.style.setProperty('--pointer-x',(x/window.innerWidth*100).toFixed(2)+'%');
+    root.style.setProperty('--pointer-y',(y/window.innerHeight*100).toFixed(2)+'%');
+    if(hero){
+      const r=hero.getBoundingClientRect();
+      const px=(x-(r.left+r.width/2))/(r.width/2);
+      const py=(y-(r.top+r.height/2))/(r.height/2);
+      hero.style.setProperty('--hero-x',Math.max(-1,Math.min(1,px)).toFixed(3));
+      hero.style.setProperty('--hero-y',Math.max(-1,Math.min(1,py)).toFixed(3));
+    }
+    interactive.forEach(el=>{
+      const r=el.getBoundingClientRect();
+      const px=Math.max(0,Math.min(1,(x-r.left)/r.width));
+      const py=Math.max(0,Math.min(1,(y-r.top)/r.height));
+      el.style.setProperty('--spot-x',(px*100).toFixed(1)+'%');
+      el.style.setProperty('--spot-y',(py*100).toFixed(1)+'%');
+    });
+  };
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    window.addEventListener('pointermove',e=>{
+      lastX=e.clientX;lastY=e.clientY;
+      if(!pointerFrame)pointerFrame=requestAnimationFrame(updatePointer);
+    },{passive:true});
+    interactive.forEach(el=>{
+      el.addEventListener('pointerenter',()=>el.classList.add('motion-hover'),{passive:true});
+      el.addEventListener('pointerleave',()=>el.classList.remove('motion-hover'),{passive:true});
+    });
+  }
+  let scrollFrame=0;
+  const updateScroll=()=>{
+    scrollFrame=0;
+    const y=window.scrollY||0;
+    root.style.setProperty('--scroll-progress',Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(3));
+    if(hero&&y<innerHeight){
+      const amount=Math.min(1,y/innerHeight);
+      hero.style.setProperty('--scroll-shift',(amount*22).toFixed(1)+'px');
+    }
+  };
+  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll)},{passive:true});
+  updateScroll();
+  if(hero){
+    hero.addEventListener('pointerleave',()=>{
+      hero.style.setProperty('--hero-x','0');hero.style.setProperty('--hero-y','0');
+    });
+  }
+  // Recalculate light positions after content changes and viewport resizing.
+  window.addEventListener('resize',()=>{if(lastX||lastY){if(!pointerFrame)pointerFrame=requestAnimationFrame(updatePointer)}},{passive:true});
+}
 stats();})();
