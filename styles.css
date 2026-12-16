@@ -55,3 +55,23 @@ img{max-width:100%;height:auto}
   .visual-core,.orbit-one,.orbit-two,.pulse{animation:none!important}
   body.motion-ready .hero-copy,body.motion-ready .hero h1,body.motion-ready .page-intro,body.motion-ready .stats-grid,body.motion-ready .content-grid{animation:none!important}
 }
+
+
+/* Animated DNA double-helix hero illustration */
+.dna-visual{position:relative;z-index:2;width:220px;height:250px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 18px #fff1)}
+.dna-caption,.dna-base-label{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:8px var(--mono);letter-spacing:.16em;color:#888}
+.dna-caption{top:8px}.dna-base-label{bottom:8px;font-size:7px;color:#666}
+.dna-helix{position:relative;width:150px;height:190px;perspective:500px}
+.dna-rung{position:absolute;top:calc(var(--i)*14px);left:50%;width:112px;height:12px;transform:translateX(-50%) rotateY(0deg);transform-style:preserve-3d;animation:dna-rotate 3.8s ease-in-out infinite;animation-delay:var(--delay)}
+.dna-rung:before,.dna-rung:after{content:"";position:absolute;top:3px;width:8px;height:8px;border-radius:50%;background:#f5f5f5;box-shadow:0 0 10px #fff9}
+.dna-rung:before{left:0}.dna-rung:after{right:0;background:#888;box-shadow:0 0 9px #aaa8}
+.dna-rung{background:linear-gradient(90deg,transparent 3%,#777 18%,#ddd 50%,#777 82%,transparent 97%) center/100% 1px no-repeat}
+@keyframes dna-rotate{
+  0%,100%{transform:translateX(-50%) rotateY(0deg) scaleX(.48);opacity:.58}
+  25%{transform:translateX(-50%) rotateY(55deg) scaleX(.88);opacity:1}
+  50%{transform:translateX(-50%) rotateY(0deg) scaleX(1);opacity:.9}
+  75%{transform:translateX(-50%) rotateY(-55deg) scaleX(.88);opacity:1}
+}
+.dna-visual:after{content:"";position:absolute;width:130px;height:210px;border-radius:50%;border-left:1px solid #aaa5;border-right:1px solid #aaa5;filter:blur(1px);pointer-events:none}
+@media(max-width:850px){.dna-visual{height:205px;transform:scale(.88)}.dna-helix{height:175px}}
+@media(prefers-reduced-motion:reduce){.dna-rung{animation:none;transform:translateX(-50%) scaleX(.72)}}
