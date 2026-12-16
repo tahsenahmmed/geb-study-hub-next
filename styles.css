@@ -375,3 +375,33 @@ button:disabled{opacity:.42;cursor:not-allowed}
     background:rgba(255,255,255,.12);
   }
 }
+
+/* Dynamic, input-driven motion system */
+:root{--pointer-x:50%;--pointer-y:35%;--scroll-progress:0;--hero-x:0;--hero-y:0;--scroll-shift:0px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  /* Replace looping decorative movement with motion that responds to the visitor. */
+  .visual-core,.orbit-one,.orbit-two,.pulse,.dna-visual,.dna-model,.dna-depth,.dna-strand,.dna-rung,.dna-highlight,.dna-particles,.dna-halo{animation:none!important}
+  .hero-visual .orbit-one{transform:translate(calc(var(--hero-x)*-8px),calc(var(--hero-y)*-6px)) rotate(calc(-28deg + var(--hero-x)*5deg))}
+  .hero-visual .orbit-two{transform:translate(calc(var(--hero-x)*10px),calc(var(--hero-y)*8px)) rotate(calc(40deg - var(--hero-x)*6deg))}
+  .hero-visual .dna-visual{transform:translate3d(calc(var(--hero-x)*-9px),calc(var(--hero-y)*-7px - var(--scroll-shift)),0) rotateY(calc(var(--hero-x)*10deg)) rotateX(calc(var(--hero-y)*-7deg))}
+  .hero-visual .dna-model{transform:rotateZ(calc(var(--hero-x)*2deg))}
+  .hero-visual .dna-depth{transform:scaleX(calc(1 + var(--hero-x)*.035))}
+  .hero-visual .dna-rung{transform:scaleX(calc(.78 + (1 - abs(var(--hero-x)))*.22));opacity:calc(.62 + (1 - abs(var(--hero-y)))*.35)}
+  .hero-visual .dna-highlight{stroke-dashoffset:calc(470 - var(--scroll-progress)*260px);opacity:calc(.38 + (1 - abs(var(--hero-x)))*.45)}
+  .hero-visual .dna-particles{transform:translate3d(calc(var(--hero-x)*8px),calc(var(--hero-y)*-10px),0)}
+  .visual-core{transform:translate3d(calc(var(--hero-x)*-5px),calc(var(--hero-y)*-5px),0) rotateX(calc(var(--hero-y)*-8deg)) rotateY(calc(var(--hero-x)*8deg))}
+  .orbit,.visual-core,.dna-visual,.dna-model,.dna-depth,.dna-rung,.dna-highlight,.dna-particles{transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .22s ease}
+  .motion-item,.stat-card,.panel,.tool-card,.course-card,.note-item,.flashcard,.quiz-box,.timer-box,.task-box{position:relative;overflow:hidden}
+  .motion-item:after,.stat-card:after,.panel:after,.tool-card:after,.course-card:after,.note-item:after,.flashcard:after,.quiz-box:after,.timer-box:after,.task-box:after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(255,255,255,.095),transparent 68%);
+    transition:opacity .24s ease;
+  }
+  .motion-hover:after{opacity:1}
+  .hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(520px circle at var(--pointer-x) var(--pointer-y),rgba(255,255,255,.035),transparent 70%)}
+  .pulse{box-shadow:0 0 0 0 rgba(255,255,255,.45);transform:scale(calc(1 + (1 - var(--scroll-progress))*.08))}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual .orbit,.hero-visual .dna-visual,.hero-visual .dna-model,.hero-visual .visual-core{transform:none!important}
+}
