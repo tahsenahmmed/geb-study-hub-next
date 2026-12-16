@@ -402,3 +402,37 @@ button:disabled{opacity:.42;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
   .hero-visual .orbit,.hero-visual .dna-visual,.hero-visual .dna-model,.hero-visual .visual-core{transform:none!important}
 }
+
+
+/* DNA hero refinement: quiet motion and a compact learning fact */
+.dna-visual{filter:none!important}
+.dna-model{opacity:.82}
+.dna-halo{opacity:.025!important}
+.dna-particles{opacity:.28}
+.dna-strand{filter:none}
+.dna-fact{
+  position:relative;z-index:3;width:min(300px,100%);margin:2px auto 0;
+  padding:12px 15px 11px;border:1px solid #262626;border-radius:11px;
+  background:linear-gradient(145deg,rgba(19,19,19,.78),rgba(7,7,7,.72));
+  text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+.dna-fact-label{display:block;margin-bottom:6px;color:#777;font:8px var(--mono);letter-spacing:.16em}
+.dna-fact p{margin:0;color:#aaa;font-size:10px;line-height:1.65}
+.dna-fact p strong{color:#f1f1f1;font-weight:600}
+.dna-fact-meta{display:flex;gap:7px;align-items:center;margin-top:8px;color:#666;font:7px var(--mono);letter-spacing:.12em}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero-visual .dna-visual{transform:translate3d(calc(var(--hero-shift-x)*.22),calc(var(--hero-shift-y)*.22 - var(--scroll-shift,0px)*.25),0) rotateY(calc(var(--hero-rotate-y)*.18)) rotateX(calc(var(--hero-rotate-x)*.18))}
+  .hero-visual .dna-model{transform:rotateZ(calc(var(--hero-rotate-y)*.12))}
+  .hero-visual .dna-depth{transform:scaleX(calc(1 - (abs(var(--hero-x))* .035)))}
+  .hero-visual .dna-rung{transform:scaleX(.97);opacity:.78}
+  .hero-visual .dna-highlight{opacity:.34}
+  .hero-visual .orbit-one{transform:translate(calc(var(--orbit-shift-x)*.28),calc(var(--orbit-shift-y)*.28)) rotate(var(--orbit-rotate-a))}
+  .hero-visual .orbit-two{transform:translate(calc(var(--orbit-inverse-x)*.28),calc(var(--orbit-inverse-y)*.28)) rotate(var(--orbit-rotate-b))}
+}
+@media(max-width:850px){
+  .dna-fact{width:min(280px,92%);margin-top:-2px;padding:10px 12px}
+  .dna-fact p{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dna-visual,.dna-model,.dna-depth,.dna-rung,.dna-highlight,.dna-particles{animation:none!important;transition:none!important;transform:none!important}
+}
