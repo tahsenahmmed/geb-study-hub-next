@@ -363,3 +363,19 @@ button:disabled{opacity:.42;cursor:not-allowed}
 @media(prefers-reduced-transparency:reduce){
   .topbar,.nav-dropdown>.nav-menu,.search-overlay,.search-box,.toast{backdrop-filter:none;-webkit-backdrop-filter:none}
 }
+
+
+/* Ensure every course navigation dropdown uses the same glass blur */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .nav .nav-dropdown > .nav-menu{
+    background:rgba(12,12,12,.58)!important;
+    border:1px solid rgba(255,255,255,.2);
+    -webkit-backdrop-filter:blur(30px) saturate(160%)!important;
+    backdrop-filter:blur(30px) saturate(160%)!important;
+    box-shadow:0 24px 64px rgba(0,0,0,.78),inset 0 1px rgba(255,255,255,.1),0 0 24px rgba(255,255,255,.055);
+  }
+  .nav .nav-dropdown > .nav-menu a:hover,
+  .nav .nav-dropdown > .nav-menu a:focus-visible{
+    background:rgba(255,255,255,.12);
+  }
+}
