@@ -119,4 +119,63 @@ img{max-width:100%;height:auto}
  .nav-dropdown:hover>.nav-menu,.nav-dropdown:focus-within>.nav-menu,.nav-dropdown.menu-open>.nav-menu{display:block}
 }
 @media(hover:none){.nav-dropdown:hover>a{box-shadow:none}}
-\n/* Desktop performance: avoid remote font blocking and expensive blur on large surfaces. */\n@media(min-width:851px){.topbar{backdrop-filter:none;background:#050505}.ambient{background:radial-gradient(ellipse at 76% 12%,#111,transparent 35%)}.stat-card,.panel,.course-card,.editor,.quiz-box,.timer-box,.task-box{box-shadow:0 0 0 1px #ffffff03}.stat-card:hover,.course-card:hover,.panel:hover,.editor:hover,.quiz-box:hover,.timer-box:hover,.task-box:hover{box-shadow:0 0 18px #ffffff0a}.container{max-width:1180px}.planner-grid{grid-template-columns:minmax(300px,.78fr) minmax(440px,1.22fr);gap:18px}}\n/* Planner calendar */\n.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.calendar-head h3{font:600 20px var(--display);margin:5px 0 0}.calendar-nav{display:flex;gap:5px}.calendar-nav .icon-btn{min-width:34px;height:34px}.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-weekdays{margin-bottom:7px}.calendar-weekdays span{text-align:center;color:#666;font:9px var(--mono);padding:7px 0}.calendar-day{position:relative;min-height:42px;border:1px solid transparent;border-radius:8px;background:#0c0c0c;color:#ccc;font:11px var(--mono);transition:background .15s,border-color .15s}.calendar-day:hover{border-color:#777;background:#1a1a1a}.calendar-day.today{border-color:#777;color:#fff}.calendar-day.selected{background:#eee;color:#000;border-color:#fff;font-weight:700}.calendar-day i{position:absolute;width:4px;height:4px;border-radius:50%;background:#aaa;bottom:5px;left:50%;transform:translateX(-50%)}.calendar-day.selected i{background:#000}.calendar-empty{min-height:42px}.calendar-selected{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #292929;margin-top:14px;padding:12px 0;color:#aaa;font-size:11px}.calendar-selected strong{color:#eee;font-weight:500}.priorities-heading{margin:8px 0 12px}.task-date{width:145px;min-width:125px;color-scheme:dark}.task-form .field{min-width:0}@media(max-width:560px){.calendar-day{min-height:38px}.calendar-weekdays,.calendar-grid{gap:3px}.task-form{flex-wrap:wrap}.task-form #taskInput{flex:1 1 100%}.task-date{flex:1}.calendar-head h3{font-size:17px}}\n
+
+/* Desktop performance: avoid remote font blocking and expensive blur on large surfaces. */
+@media(min-width:851px){.topbar{backdrop-filter:none;background:#050505}.ambient{background:radial-gradient(ellipse at 76% 12%,#111,transparent 35%)}.stat-card,.panel,.course-card,.editor,.quiz-box,.timer-box,.task-box{box-shadow:0 0 0 1px #ffffff03}.stat-card:hover,.course-card:hover,.panel:hover,.editor:hover,.quiz-box:hover,.timer-box:hover,.task-box:hover{box-shadow:0 0 18px #ffffff0a}.container{max-width:1180px}.planner-grid{grid-template-columns:minmax(300px,.78fr) minmax(440px,1.22fr);gap:18px}}
+/* Planner calendar */
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.calendar-head h3{font:600 20px var(--display);margin:5px 0 0}.calendar-nav{display:flex;gap:5px}.calendar-nav .icon-btn{min-width:34px;height:34px}.calendar-weekdays,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-weekdays{margin-bottom:7px}.calendar-weekdays span{text-align:center;color:#666;font:9px var(--mono);padding:7px 0}.calendar-day{position:relative;min-height:42px;border:1px solid transparent;border-radius:8px;background:#0c0c0c;color:#ccc;font:11px var(--mono);transition:background .15s,border-color .15s}.calendar-day:hover{border-color:#777;background:#1a1a1a}.calendar-day.today{border-color:#777;color:#fff}.calendar-day.selected{background:#eee;color:#000;border-color:#fff;font-weight:700}.calendar-day i{position:absolute;width:4px;height:4px;border-radius:50%;background:#aaa;bottom:5px;left:50%;transform:translateX(-50%)}.calendar-day.selected i{background:#000}.calendar-empty{min-height:42px}.calendar-selected{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #292929;margin-top:14px;padding:12px 0;color:#aaa;font-size:11px}.calendar-selected strong{color:#eee;font-weight:500}.priorities-heading{margin:8px 0 12px}.task-date{width:145px;min-width:125px;color-scheme:dark}.task-form .field{min-width:0}@media(max-width:560px){.calendar-day{min-height:38px}.calendar-weekdays,.calendar-grid{gap:3px}.task-form{flex-wrap:wrap}.task-form #taskInput{flex:1 1 100%}.task-date{flex:1}.calendar-head h3{font-size:17px}}
+
+
+/* Desktop polish: layered depth, deliberate motion, and clearer interaction feedback */
+@media(min-width:851px){
+  .container{width:min(1200px,88%);max-width:1200px}
+  .topbar{padding-inline:max(6vw,32px);border-bottom-color:#262626}
+  .nav a,.nav-dropdown>a{transition:background .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
+  .nav a:hover,.nav-dropdown:hover>a{transform:translateY(-1px);box-shadow:0 5px 20px #fff1}
+  .hero{min-height:455px;gap:28px}
+  .hero>div:first-child{padding-block:26px}
+  .hero h1{max-width:680px}
+  .hero-visual{isolation:isolate}
+  .stat-card,.panel,.course-card,.editor,.quiz-box,.timer-box,.task-box,.tool-card{transition:transform .24s cubic-bezier(.2,.7,.2,1),border-color .24s ease,background .24s ease,box-shadow .24s ease}
+  .stat-card:hover,.course-card:hover,.panel:hover,.editor:hover,.quiz-box:hover,.timer-box:hover,.task-box:hover{border-color:#555;transform:translateY(-2px)}
+  .tool-card:hover{transform:translateY(-4px);border-color:#aaa;background:linear-gradient(145deg,#181818,#090909);box-shadow:0 12px 30px #0009,0 0 18px #fff1}
+  .btn,.primary-btn,.secondary-btn,.icon-btn,.rating,.option,.calendar-day{transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+  .btn:hover,.primary-btn:hover,.secondary-btn:hover{transform:translateY(-2px);box-shadow:0 7px 24px #fff2}
+  .icon-btn:hover{transform:translateY(-1px);border-color:#888;box-shadow:0 0 14px #fff2}
+  .page-intro{padding-block:62px 34px}
+  .cards-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .notes-layout{grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:18px}
+  .planner-grid{gap:18px}
+  .calendar-day{min-height:48px}
+  .calendar-day:hover{transform:translateY(-2px);box-shadow:0 5px 18px #fff1}
+}
+.hero-visual .bio-definition{
+  position:absolute;z-index:4;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 10px;border:1px solid #333;border-radius:7px;
+  background:#080808d9;color:#aaa;font:8px var(--mono);letter-spacing:.12em;
+  cursor:help;backdrop-filter:blur(8px);transition:border-color .2s,color .2s,transform .2s,box-shadow .2s;
+}
+.hero-visual .bio-definition:before{content:"+";font:12px var(--sans);color:#eee}
+.hero-visual .bio-definition:hover,.hero-visual .bio-definition:focus-visible{
+  color:#fff;border-color:#888;transform:translateY(-3px);box-shadow:0 8px 24px #000a,0 0 16px #fff1;outline:none
+}
+.hero-visual .bio-definition:after{
+  content:attr(data-definition);position:absolute;left:0;bottom:calc(100% + 9px);
+  width:205px;padding:10px 12px;border:1px solid #555;border-radius:8px;
+  background:#171717;color:#eee;font:10px/1.6 var(--sans);letter-spacing:0;
+  box-shadow:0 10px 30px #000c;opacity:0;visibility:hidden;transform:translateY(5px);
+  transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none
+}
+.hero-visual .bio-definition:hover:after,.hero-visual .bio-definition:focus-visible:after{opacity:1;visibility:visible;transform:translateY(0)}
+.bio-atp{top:18%;left:0}.bio-homeostasis{right:-1%;top:38%}.bio-genome{left:4%;bottom:15%}
+.motion-item{will-change:transform,opacity}
+.motion-ready .motion-item{opacity:0;transform:translateY(12px);transition:opacity .48s ease,transform .48s cubic-bezier(.2,.7,.2,1)}
+.motion-ready .motion-item.in-view{opacity:1;transform:translateY(0)}
+@media(max-width:1100px) and (min-width:851px){
+  .container{width:92%}.hero{grid-template-columns:1.1fr .9fr}.hero-visual .bio-homeostasis{right:0}
+}
+@media(hover:none){.hero-visual .bio-definition:after{display:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .motion-ready .motion-item{opacity:1;transform:none}
+}
