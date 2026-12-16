@@ -377,16 +377,16 @@ button:disabled{opacity:.42;cursor:not-allowed}
 }
 
 /* Dynamic, input-driven motion system */
-:root{--pointer-x:50%;--pointer-y:35%;--scroll-progress:0;--hero-x:0;--hero-y:0;--hero-shift-x:0px;--hero-shift-y:0px;--hero-rotate-x:0deg;--hero-rotate-y:0deg;--orbit-shift-x:0px;--orbit-shift-y:0px;--orbit-rotate-a:-28deg;--orbit-rotate-b:40deg;--dna-dash-offset:470px;--rung-scale:1;--rung-opacity:.85}
+:root{--pointer-x:50%;--pointer-y:35%;--scroll-progress:0;--hero-x:0;--hero-y:0;--hero-shift-x:0px;--hero-shift-y:0px;--hero-rotate-x:0deg;--hero-rotate-y:0deg;--orbit-shift-x:0px;--orbit-shift-y:0px;--orbit-rotate-a:-28deg;--orbit-rotate-b:40deg;--orbit-inverse-x:0px;--orbit-inverse-y:0px;--highlight-opacity:.75;--dna-dash-offset:470px;--rung-scale:1;--rung-opacity:.85}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .visual-core,.orbit-one,.orbit-two,.pulse,.dna-visual,.dna-model,.dna-depth,.dna-strand,.dna-rung,.dna-highlight,.dna-particles,.dna-halo{animation:none!important}
   .hero-visual .orbit-one{transform:translate(var(--orbit-shift-x),var(--orbit-shift-y)) rotate(var(--orbit-rotate-a))}
-  .hero-visual .orbit-two{transform:translate(calc(var(--orbit-shift-x)*-1),calc(var(--orbit-shift-y)*-1)) rotate(var(--orbit-rotate-b))}
+  .hero-visual .orbit-two{transform:translate(var(--orbit-inverse-x),var(--orbit-inverse-y)) rotate(var(--orbit-rotate-b))}
   .hero-visual .dna-visual{transform:translate3d(var(--hero-shift-x),calc(var(--hero-shift-y) - var(--scroll-shift,0px)),0) rotateY(var(--hero-rotate-y)) rotateX(var(--hero-rotate-x))}
   .hero-visual .dna-model{transform:rotateZ(var(--hero-rotate-y))}
   .hero-visual .dna-depth{transform:scaleX(var(--rung-scale))}
   .hero-visual .dna-rung{transform:scaleX(var(--rung-scale));opacity:var(--rung-opacity)}
-  .hero-visual .dna-highlight{stroke-dashoffset:var(--dna-dash-offset);opacity:calc(.38 + (1 - abs(var(--hero-x)))*.45)}
+  .hero-visual .dna-highlight{stroke-dashoffset:var(--dna-dash-offset);opacity:var(--highlight-opacity)}
   .hero-visual .dna-particles{transform:translate3d(var(--orbit-shift-x),var(--orbit-shift-y),0)}
   .visual-core{transform:translate3d(var(--hero-shift-x),var(--hero-shift-y),0) rotateX(var(--hero-rotate-x)) rotateY(var(--hero-rotate-y))}
   .orbit,.visual-core,.dna-visual,.dna-model,.dna-depth,.dna-rung,.dna-highlight,.dna-particles{transition:transform .22s cubic-bezier(.2,.7,.2,1),opacity .22s ease}
