@@ -3,3 +3,55 @@
 @media(max-width:850px){.nav{display:none;position:absolute;top:71px;left:0;right:0;background:#050505;border-bottom:1px solid #333;padding:12px;flex-wrap:wrap}.nav.open{display:flex}.mobile-menu{display:block}.hero{grid-template-columns:1fr;min-height:0;padding:65px 0 35px}.hero-visual{height:220px}.orbit-one{width:230px}.orbit-two{height:210px}.content-grid,.planner-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.cards-grid{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.container{width:92%}.topbar{padding:0 4%}.brand{font-size:12px}.hero h1{font-size:46px}.hero-visual{height:190px}.section-head{margin-top:27px}.section-head h2{font-size:17px}.stats-grid{gap:7px}.stat-card{padding:12px;min-height:115px}.stat-card strong{font-size:26px}.panel{padding:15px}.cards-grid{grid-template-columns:1fr}.notes-layout{grid-template-columns:1fr}.note-list{grid-template-columns:repeat(2,1fr)}.editor{min-height:380px}.footer{font-size:7px;gap:8px}.footer span:nth-child(2){display:none}.flashcard{height:280px}.quiz-box,.timer-box,.task-box{padding:16px}.page-intro{padding-top:35px}.page-intro h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Motion, hover depth and lightweight off-screen rendering */
+:where(.stat-card,.panel,.course-card,.editor,.quiz-box,.timer-box,.task-box,.flashcard,.tool-card,.note-item,.btn,.primary-btn,.secondary-btn,.icon-btn,.rating,.option){
+  transition:transform .22s ease,border-color .22s ease,background-color .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+:where(.stat-card,.panel,.course-card,.editor,.quiz-box,.timer-box,.task-box,.flashcard){
+  box-shadow:0 0 0 1px #ffffff03,0 12px 34px #0008;
+}
+:where(.stat-card,.course-card,.panel,.editor,.quiz-box,.timer-box,.task-box):hover{
+  border-color:#555;
+  box-shadow:0 0 22px #ffffff0a,0 16px 38px #000a;
+}
+.tool-card:hover,.note-item:hover,.rating:hover,.option:hover:not(:disabled){
+  transform:translateY(-3px);
+  border-color:#aaa;
+  box-shadow:0 0 18px #ffffff12,0 8px 22px #0008;
+}
+.btn-primary:hover,.primary-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 22px #ffffff26;
+  filter:brightness(1.08);
+}
+.btn-ghost:hover,.secondary-btn:hover,.icon-btn:hover{
+  transform:translateY(-2px);
+  border-color:#888;
+  box-shadow:0 0 16px #ffffff12;
+}
+.brand-mark{transition:box-shadow .25s ease,transform .25s ease}
+.brand:hover .brand-mark{transform:rotate(-5deg);box-shadow:0 0 20px #ffffff25}
+.visual-core{animation:core-breathe 5s ease-in-out infinite}
+.orbit-one{animation:orbit-drift 18s ease-in-out infinite alternate}
+.orbit-two{animation:orbit-drift 22s ease-in-out infinite alternate-reverse}
+.pulse{animation:pulse-glow 2.4s ease-in-out infinite}
+@keyframes core-breathe{0%,100%{box-shadow:0 0 32px #ffffff0c}50%{box-shadow:0 0 58px #ffffff22}}
+@keyframes orbit-drift{from{transform:rotate(-28deg) scale(.98)}to{transform:rotate(-20deg) scale(1.035)}}
+@keyframes pulse-glow{0%,100%{opacity:.65;box-shadow:0 0 5px #fff}50%{opacity:1;box-shadow:0 0 13px #fff}}
+@keyframes rise-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+body.motion-ready .hero-copy,body.motion-ready .hero h1,body.motion-ready .page-intro,body.motion-ready .stats-grid,body.motion-ready .content-grid{
+  animation:rise-in .55s both;
+}
+body.motion-ready .stats-grid{animation-delay:.08s}
+body.motion-ready .content-grid{animation-delay:.14s}
+:where(main.container > section,.cards-grid,.notes-layout,.planner-grid,.flash-wrap,.quiz-box){
+  content-visibility:auto;
+  contain-intrinsic-size:auto 420px;
+}
+img{max-width:100%;height:auto}
+@media(hover:none){:where(.tool-card,.note-item,.rating,.option,.btn,.primary-btn,.secondary-btn,.icon-btn):hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){
+  .visual-core,.orbit-one,.orbit-two,.pulse{animation:none!important}
+  body.motion-ready .hero-copy,body.motion-ready .hero h1,body.motion-ready .page-intro,body.motion-ready .stats-grid,body.motion-ready .content-grid{animation:none!important}
+}
