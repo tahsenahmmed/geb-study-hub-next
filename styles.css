@@ -75,3 +75,26 @@ img{max-width:100%;height:auto}
 .dna-visual:after{content:"";position:absolute;width:130px;height:210px;border-radius:50%;border-left:1px solid #aaa5;border-right:1px solid #aaa5;filter:blur(1px);pointer-events:none}
 @media(max-width:850px){.dna-visual{height:205px;transform:scale(.88)}.dna-helix{height:175px}}
 @media(prefers-reduced-motion:reduce){.dna-rung{animation:none;transform:translateX(-50%) scaleX(.72)}}
+
+
+/* Landing-page hover definitions */
+.has-definition{position:relative}
+.has-definition:after{
+  content:attr(data-definition);
+  position:absolute;z-index:30;left:12px;right:12px;bottom:calc(100% + 9px);
+  width:max-content;max-width:min(260px,calc(100vw - 48px));
+  padding:9px 11px;border:1px solid #555;border-radius:8px;
+  background:#171717;color:#eee;font:10px/1.55 var(--sans);
+  letter-spacing:0;white-space:normal;text-align:left;
+  box-shadow:0 8px 28px #000b;
+  opacity:0;visibility:hidden;transform:translateY(4px);
+  pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s;
+}
+.has-definition:hover:after,.has-definition:focus-visible:after,.has-definition:focus-within:after{
+  opacity:1;visibility:visible;transform:translateY(0)
+}
+.stat-card.has-definition:after{left:10px;bottom:calc(100% + 7px)}
+@media(hover:none){
+  .has-definition:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.has-definition:after{transition:none}}
