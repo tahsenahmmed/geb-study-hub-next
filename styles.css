@@ -505,3 +505,18 @@ button:disabled{opacity:.42;cursor:not-allowed}
   .calendar-weekdays,.calendar-grid{gap:2px}
   .calendar-day{min-height:34px}
 }
+
+
+/* Native scrolling and lower-cost interaction updates */
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:88px;
+  scrollbar-gutter:stable;
+}
+body{overscroll-behavior-x:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .motion-item:after,.stat-card:after,.panel:after,.tool-card:after,.course-card:after,.note-item:after,.flashcard:after,.quiz-box:after,.timer-box:after,.task-box:after{
+    will-change:opacity;
+  }
+}
