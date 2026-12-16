@@ -158,49 +158,45 @@ img{max-width:100%;height:auto}
 }
 
 
-/* Refined molecular DNA illustration */
+/* Dimensional DNA helix — layered strands, animated rungs and light flow */
 .dna-visual{
-  width:240px;height:280px;isolation:isolate;
-  filter:drop-shadow(0 0 24px #fff12);
-  animation:dna-suspension 6s ease-in-out infinite;
+  position:relative;width:250px;height:310px;isolation:isolate;
+  display:grid;place-items:center;perspective:900px;
+  filter:drop-shadow(0 0 25px rgba(255,255,255,.09));
+  animation:dna-float 7s cubic-bezier(.45,0,.55,1) infinite;
 }
-.dna-helix{display:none}
-.dna-model{display:block;width:220px;height:270px;overflow:visible}
-.dna-backbone path{
-  stroke-dasharray:420;
-  stroke-dashoffset:0;
-  animation:dna-strand-flow 8s linear infinite;
+.dna-visual:before{
+  content:"";position:absolute;inset:12% 18%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,255,255,.09),rgba(255,255,255,.018) 48%,transparent 72%);
+  filter:blur(18px);animation:dna-aura 5s ease-in-out infinite;
 }
-.dna-backbone-b path{animation-delay:-4s}
-.dna-pairs{transform-origin:110px 135px;animation:dna-pair-shimmer 4.8s ease-in-out infinite}
-.dna-pairs path{opacity:.82}
-.dna-pairs circle{filter:drop-shadow(0 0 4px #fff8)}
-@keyframes dna-suspension{
-  0%,100%{transform:translateY(0) rotate(-1deg)}
-  50%{transform:translateY(-7px) rotate(1deg)}
-}
-@keyframes dna-strand-flow{
-  0%{stroke-dashoffset:0;opacity:.72}
-  50%{opacity:1}
-  100%{stroke-dashoffset:-420;opacity:.72}
-}
-@keyframes dna-pair-shimmer{
-  0%,100%{opacity:.72}
-  50%{opacity:1}
-}
-@media(min-width:851px){
-  .dna-visual{width:260px;height:300px}
-  .dna-model{width:240px;height:294px}
-}
-@media(max-width:850px){
-  .dna-visual{width:220px;height:220px;transform:scale(.82)}
-  .dna-model{width:190px;height:235px}
-}
+.dna-model{position:relative;z-index:1;display:block;width:240px;height:296px;overflow:visible;transform-style:preserve-3d;animation:dna-turn 12s ease-in-out infinite}
+.dna-depth{transform-origin:130px 160px;animation:dna-depth-shift 8s ease-in-out infinite}
+.dna-strand{stroke-linecap:round;stroke-dasharray:9 7;animation:dna-strand-flow 11s linear infinite}
+.dna-strand-back{opacity:.66;stroke-width:6}
+.dna-strand-front{filter:url(#dna-soft-glow);stroke-width:7.5;animation-delay:-5.5s}
+.dna-rungs{transform-origin:130px 160px}
+.dna-rung{transform-box:fill-box;transform-origin:center;animation:dna-rung-pulse 4.2s ease-in-out infinite;animation-delay:var(--delay);opacity:.85}
+.dna-rung path{fill:none;stroke:url(#dna-rung);stroke-width:2.7;stroke-linecap:round;filter:drop-shadow(0 0 3px #fff5)}
+.dna-rung circle{fill:url(#dna-node);filter:url(#dna-soft-glow)}
+.dna-highlight{stroke-dasharray:52 420;stroke-dashoffset:470;opacity:.72;animation:dna-light-travel 7s linear infinite}
+.dna-highlight-alt{animation-delay:-3.5s;opacity:.48}
+.dna-particles{opacity:.45;filter:drop-shadow(0 0 5px #fff);animation:dna-particle-drift 6s ease-in-out infinite}
+.dna-halo{animation:dna-aura 5s ease-in-out infinite}
+@keyframes dna-float{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-9px,0) rotate(1deg)}}
+@keyframes dna-turn{0%,100%{transform:rotateY(-7deg) rotateZ(-1deg)}50%{transform:rotateY(7deg) rotateZ(1deg)}}
+@keyframes dna-depth-shift{0%,100%{transform:scaleX(.96)}50%{transform:scaleX(1.035)}}
+@keyframes dna-strand-flow{to{stroke-dashoffset:-176}}
+@keyframes dna-rung-pulse{0%,100%{transform:scaleX(.72);opacity:.48}50%{transform:scaleX(1);opacity:1}}
+@keyframes dna-light-travel{0%{stroke-dashoffset:470;opacity:0}12%{opacity:.85}82%{opacity:.7}100%{stroke-dashoffset:-470;opacity:0}}
+@keyframes dna-aura{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes dna-particle-drift{0%,100%{transform:translateY(3px);opacity:.3}50%{transform:translateY(-7px);opacity:.8}}
+@media(min-width:851px){.dna-visual{width:270px;height:330px}.dna-model{width:255px;height:314px}}
+@media(max-width:850px){.dna-visual{width:220px;height:250px;transform:scale(.86)}.dna-model{width:205px;height:252px}}
 @media(prefers-reduced-motion:reduce){
-  .dna-visual,.dna-backbone path,.dna-pairs{animation:none!important}
-  .dna-backbone path{stroke-dashoffset:0}
+ .dna-visual,.dna-model,.dna-depth,.dna-strand,.dna-rung,.dna-highlight,.dna-particles,.dna-halo{animation:none!important}
+ .dna-rung{opacity:.85;transform:none}
 }
-
 
 /* Stronger, consistent desktop interaction feedback */
 @media (min-width:851px) and (hover:hover){
