@@ -18,9 +18,13 @@ A lightweight multi-page learning workspace for university students. The project
 - Near-black surfaces, subtle gray borders, and restrained translucent navigation.
 - Responsive mobile navigation and reduced-motion support.
 
-## Storage and privacy
+## Cloud Library
 
-The app stores study data locally in the browser. There is no account system or backend database. Use the backup controls on the dashboard to export or import JSON. Imported backups are validated and require confirmation before replacing local data.
+The Cloud Library uses Supabase Authentication, Postgres metadata, and a private Supabase Storage bucket (`study-library`). Row-level security restricts courses, folders, file metadata, and stored objects to their owner. Files are uploaded directly through the authenticated Supabase client and downloaded or previewed using short-lived signed URLs. The library supports course creation, folders, multi-file uploads (up to 50 MB per file on the Supabase Free plan), search, previews, downloads, and deletion.
+
+The existing `SUPABASE_URL` and `SUPABASE_ANON_KEY` Vercel environment variables are sufficient. No R2 account, credentials, bucket, or CORS configuration is required. The `study-library` bucket is private; object paths begin with the authenticated user's UUID and Storage RLS enforces ownership.
+
+The existing dashboard notes, flashcards, planner, and study progress remain in browser-local storage. The Cloud Library is a separate cross-device account-based file library.
 
 ## PWA and offline support
 

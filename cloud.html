@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">
+<meta name="description" content="GEB Study Hub Cloud Library — organize courses and study files across devices.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="cloud.css">
+<title>Cloud Library · GEB Study Hub</title>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">G</span><span>GEB<span class="muted"> / STUDY HUB</span></span></a>
+<button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+<nav class="nav" id="mainNav"><a href="index.html">Overview</a><a href="courses.html">Courses</a><a href="notes.html">Notes</a><a href="flashcards.html">Flashcards</a><a href="quiz.html">Quiz</a><a href="planner.html">Planner</a><a class="active" href="cloud.html">Cloud</a></nav>
+<div class="top-actions"><a class="icon-btn cloud-account-link" href="#account" aria-label="Account">◎</a></div>
+</header>
+<main class="container cloud-container">
+<section class="cloud-hero">
+<div><div class="eyebrow"><span class="pulse"></span> YOUR PRIVATE LEARNING VAULT</div><h1>Cloud Library<span class="muted">.</span></h1><p>One organized home for every course, lecture note, PDF, slide deck, and study resource. Your files stay available across devices.</p></div>
+<div class="cloud-storage-mark"><span>G</span><small>GEB CLOUD</small><b>PRIVATE BY DEFAULT</b></div>
+</section>
+<section class="cloud-auth panel" id="account">
+<div class="cloud-auth-copy"><div class="eyebrow">YOUR ACCOUNT</div><h2>Sign in to sync your library.</h2><p class="muted">Use the same account on your phone, tablet, and desktop to access the same courses and files.</p></div>
+<form id="authForm" class="cloud-auth-form">
+<label>Email<input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+<div class="cloud-auth-actions"><button class="primary-btn" type="submit" id="signInBtn">Sign in</button><button class="secondary-btn" type="button" id="signUpBtn">Create account</button></div>
+<p class="cloud-feedback" id="authFeedback" role="status"></p>
+</form>
+</section>
+<section class="cloud-workspace" id="cloudWorkspace" hidden>
+<div class="cloud-toolbar">
+<div><div class="eyebrow">CONNECTED ACCOUNT</div><strong id="accountEmail">—</strong><span class="cloud-sync-state"><i></i> Private cloud sync</span></div>
+<button class="secondary-btn" id="signOutBtn" type="button">Sign out</button>
+</div>
+<div class="cloud-layout">
+<aside class="cloud-sidebar">
+<div class="cloud-section-heading"><div><div class="eyebrow">YOUR SUBJECTS</div><h2>Courses</h2></div><span id="courseTotal" class="cloud-count">0</span></div>
+<form id="courseForm" class="cloud-create-form"><input id="newCourseName" maxlength="120" required placeholder="New course name"><textarea id="newCourseDescription" rows="2" maxlength="500" placeholder="Short description (optional)"></textarea><button class="primary-btn" type="submit">＋ Create course</button></form>
+<div id="cloudCourseList" class="cloud-course-list"></div>
+<div class="cloud-sidebar-foot"><span class="eyebrow">STORAGE</span><strong>Supabase Storage</strong><small>Private Supabase Storage</small></div>
+</aside>
+<section class="cloud-library">
+<div class="cloud-library-head"><div><div class="eyebrow">YOUR MATERIALS</div><h2 id="libraryTitle">All files</h2><p id="librarySubtitle">Your personal study library.</p></div><label class="upload-cta primary-btn" for="cloudFileInput">↑ Upload files</label><input id="cloudFileInput" type="file" multiple hidden accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp,.svg,.zip,.mp4">
+</div>
+<div class="cloud-upload-panel" id="uploadPanel" hidden>
+<div class="cloud-upload-top"><div><strong>Upload to your library</strong><small>PDF, documents, slides, images, archives, and videos · up to 50 MB each</small></div><button class="icon-btn" type="button" id="closeUpload">×</button></div>
+<div class="cloud-upload-fields"><label>Course<select id="uploadCourse"><option value="">General library</option></select></label><label>Folder<select id="uploadFolder"><option value="">No folder</option></select></label></div>
+<div id="uploadQueue" class="upload-queue"></div>
+</div>
+<div class="cloud-folder-bar"><div><span class="eyebrow">FOLDERS</span><div id="folderChips" class="folder-chips"></div></div><form id="folderForm" class="folder-create"><input id="newFolderName" maxlength="120" placeholder="New folder name" required><button class="secondary-btn" type="submit">＋ Folder</button></form></div>
+<div class="cloud-file-tools"><input id="fileSearch" class="search-input" placeholder="Search files…"><select id="fileTypeFilter" class="search-input"><option value="">All file types</option><option value="application/pdf">PDF</option><option value="image/">Images</option><option value="presentation">Slides</option><option value="document">Documents</option></select><span id="fileCount" class="subtle">0 FILES</span></div>
+<div id="cloudFileList" class="cloud-file-list"><div class="empty-state">Sign in to load your library.</div></div>
+</section>
+</div>
+</section>
+<footer class="footer"><span>GEB STUDY HUB</span><span>Private cloud library · 2026</span><span>STAY CURIOUS.</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="cloud.js"></script>
+</body></html>
